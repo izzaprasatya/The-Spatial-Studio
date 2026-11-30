@@ -1,0 +1,17 @@
+const I="/assets/img/technical-projects/";
+const projects=[
+{k:"physical",img:"understanding_batanghari_floods.png",cat:"Independent Work · 2026",title:"Understanding Batanghari Floods",desc:"Geomorphometric analysis of Batanghari River's sub-basins.",url:"batanghari_floods.html"},
+{k:"physical",img:"hydro_geomorphological_risk_assessment.png",cat:'Applied Geomorphology (<em>Uygulamalı Jeomorfoloji</em>) · 2024–2025',title:"Hydro-geomorphological Risk Assessment",desc:"Applied analysis of river basins in southwestern part of İznik Lake.",url:"hydro_geomorph.html"},
+{k:"urban",img:"optimal_housing_landscape_in_sragen.png",cat:'Research Method in Geography (<em>Coğrafya’da Araştırma Yöntemleri</em>) · 2024',title:"Optimal Housing Landscapes in Sragen",desc:"A LUCIS-Based suitability analysis for identifying optimal housing sites.",url:"lucis_housing.html"},
+{k:"urban",img:"delineating_cbd_in_south_tangerang_city.png",cat:'Economic Geography (<em>Ekonomik Coğrafyası</em>) · 2024',title:"Delineating CBD in South Tangerang",desc:"Finding South Tangerang’s socio-economic heart.",url:"cbd_delineation.html"},
+{k:"urban energy",img:"urban_heat_island_intensity_in_bursa.png",cat:'Graduation Project (<em>Bitirme Çalışması</em>) · 2023–2024',title:"Urban Heat Island Intensity in Bursa",desc:"Identifying priority cooling zones for green infrastructure planning in Bursa City.",url:"bursa_uhi.html"},
+{k:"energy",img:"urban_growth_and_carbon_loss_in_bursa.png",cat:'Natural Resources (<em>Doğal Kaynaklar</em>) · 2023',title:"Urban Growth and Carbon Loss in Bursa",desc:"The present and projected worth of carbon storage and sequestration in Bursa Province.",url:"carbon_ss.html"},
+{k:"energy",img:"solar_farm_site_selection_in_muaro_jambi.png",cat:"Pertamina NRE · 2023",title:"Solar Farm Site Selection in Muaro Jambi",desc:"Land suitability & geospatial modeling for optimal solar pv in Muaro Jambi Regency.",url:"solar_pv.html"},
+{k:"urban",img:"land_use_analysis_and_planning_in_23_nisan.png",cat:'Geographical Field Works II (<em>Coğrafya’da Arazi Çalışmaları II</em>) · 2023',title:"Land-use Analysis and Planning in 23 Nisan",desc:"Neighborhood scale zoning and development guidance for 23 Nisan Neighborhood in Nilüfer, Bursa.",url:"land-use_analysis.html"},
+{k:"urban",img:"district_grouping_in_canakkale.png",cat:'Geography of Coastal Region (<em>Kıyı Bölgeler Coğrafyası</em>) · 2022',title:"District Grouping in Çanakkale",desc:"An integrated typology and clustering analysis of districts in Çanakkale Province.",url:"district_grouping.html"},
+{k:"urban",img:"from_garden_city_to_transit_city.png",cat:'Land-use (<em>Arazi Kullanımı</em>) · 2022',title:"From Garden City to Transit City",desc:"Analyzing land use diversity in Jakarta’s MRT corridors.",url:"land-use_diversity.html"}];
+const list=document.getElementById('projectList');
+list.innerHTML=projects.map(p=>`<article class="project" data-k="${p.k}"><a class="thumb frame" href="${p.url}" aria-label="${p.title}"><img src="${I+p.img}" alt="${p.title}" loading="lazy"></a><div><div class="pcat">${p.cat}</div><h3 class="ptitle">${p.title}</h3><p class="pdesc">${p.desc}</p><a class="plink" href="${p.url}">View project →</a></div></article>`).join('');
+const btns=document.querySelectorAll('.filters button');
+btns.forEach(b=>b.onclick=()=>{btns.forEach(o=>o.setAttribute('aria-pressed',o===b));
+list.querySelectorAll('.project').forEach(a=>a.hidden=b.dataset.f!=='all'&&!a.dataset.k.split(' ').includes(b.dataset.f))});
