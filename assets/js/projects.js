@@ -12,7 +12,7 @@ const projects=[
 {k:"human",img:"district_grouping_in_canakkale.png",cat:'Geography of Coastal Region (<em>Kıyı Bölgeler Coğrafyası</em>) · 2022',title:"District Grouping in Çanakkale",desc:"An integrated typology and clustering analysis of districts in Çanakkale Province.",url:"district_grouping.html"},
 {k:"physical",img:"mapping_fluvial_features_of_filyos_river.png",cat:'Geomorphology II (<em>Jeomorfoloji II</em>) · 2021',title:"Mapping Fluvial Features of the Filyos River",desc:"A Geomorphological Analysis.",url:"fluvial_features.html"},
 {k:"physical",img:"analyzing_landslide_scars_in_saripinar.png",cat:'Geomorphology I (<em>Jeomorfoloji I</em>) · 2020',title:"Analyzing Historical Landslide in Sarıpınar",desc:"A Contour-Based Geomorphometric Assessment.",url:"landslide_scars.html"},
-{k:"technical",img:"flood_hand.gif",cat:'Coffee Time ☕ · 2026',title:"Flood Modeling Using HAND",desc:"A water level that rises from 0 to 1.5 m, drawn over Jakarta.",url:"flood_hand.html"}];
+{k:"technical",img:"jkt_inundation.png",cat:'Coffee Time ☕ · 2026',title:"Flood Modeling Using HAND",desc:"A water level that rises from 0 to 1.5 m, drawn over Jakarta.",url:"jkt_inundation.html"}];
 const list=document.getElementById('projectList');
 list.innerHTML=projects.map(p=>`<article class="project" data-k="${p.k}"><a class="thumb frame" href="${p.url}" aria-label="${p.title}"><img src="${I+p.img}" alt="${p.title}" loading="lazy"></a><div><div class="pcat">${p.cat}</div><h3 class="ptitle">${p.title}</h3><p class="pdesc">${p.desc}</p><a class="plink" href="${p.url}">View project →</a></div></article>`).join('');
 const btns=document.querySelectorAll('.filters button');
